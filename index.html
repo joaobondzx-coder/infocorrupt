@@ -1,0 +1,442 @@
+import React, { useState, useEffect } from 'react';
+import { Search, TrendingDown, AlertCircle, Calendar, DollarSign, Users, MapPin, Filter, Volume2, VolumeX } from 'lucide-react';
+
+const CorruptionTracker = () => {
+  const [selectedYear, setSelectedYear] = useState('todos');
+  const [selectedState, setSelectedState] = useState('todos');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('todos');
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  const [audio] = useState(new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'));
+
+  useEffect(() => {
+    audio.loop = true;
+    return () => {
+      audio.pause();
+    };
+  }, [audio]);
+
+  const toggleAudio = () => {
+    if (audioPlaying) {
+      audio.pause();
+      setAudioPlaying(false);
+    } else {
+      audio.play();
+      setAudioPlaying(true);
+    }
+  };
+
+  // Dados atualizados com informações das buscas de 2024-2025
+  const corruptionCases = [
+    {
+      id: 1,
+      titulo: "Operação Lava Jato",
+      ano: 2014,
+      valor: 42500000000,
+      estado: "Nacional",
+      categoria: "Petróleo e Construção",
+      status: "Anulações em série",
+      politicos: ["292 presos, 278 condenados"],
+      descricao: "Maior escândalo de corrupção da década. Em 2024, STF anulou provas do acordo de leniência da Odebrecht, causando efeito sistêmico de impunidade."
+    },
+    {
+      id: 2,
+      titulo: "Farra do INSS - Aposentão",
+      ano: 2025,
+      valor: 5000000000,
+      estado: "Nacional",
+      categoria: "Fraude Previdenciária",
+      status: "Em investigação",
+      politicos: ["Múltiplos envolvidos"],
+      descricao: "Esquema bilionário de descontos não autorizados em aposentadorias e pensões por sindicatos e associações. 31% culpam governo Lula segundo pesquisa."
+    },
+    {
+      id: 3,
+      titulo: "Operação Overclean - DNOCS",
+      ano: 2024,
+      valor: 890000000,
+      estado: "Nordeste",
+      categoria: "Desvio de Obras Públicas",
+      status: "Em andamento",
+      politicos: ["Envolvimento do Centrão"],
+      descricao: "Esquema gigantesco de corrupção no Departamento Nacional de Obras Contra as Secas envolvendo desvios de emendas parlamentares."
+    },
+    {
+      id: 4,
+      titulo: "Operação Greenwashing",
+      ano: 2024,
+      valor: 180000000,
+      estado: "Nacional",
+      categoria: "Crime Ambiental",
+      status: "Em andamento",
+      politicos: ["Organização criminosa"],
+      descricao: "Venda de créditos de carbono gerados a partir da invasão de terras públicas na Amazônia."
+    },
+    {
+      id: 5,
+      titulo: "Operação Pandora",
+      ano: 2020,
+      valor: 350000000,
+      estado: "Rio de Janeiro",
+      categoria: "Desvio de verbas da Saúde",
+      status: "Em andamento",
+      politicos: ["Wilson Witzel"],
+      descricao: "Desvios durante a pandemia de COVID-19 no Rio de Janeiro."
+    },
+    {
+      id: 6,
+      titulo: "Mensalão",
+      ano: 2005,
+      valor: 120000000,
+      estado: "Nacional",
+      categoria: "Compra de votos",
+      status: "Anulado em 2024",
+      politicos: ["José Dirceu (anulado por Gilmar Mendes)"],
+      descricao: "Esquema de compra de votos no Congresso. Todas as condenações de José Dirceu foram anuladas pelo STF em 2024."
+    },
+    {
+      id: 7,
+      titulo: "Máfia da Merenda",
+      ano: 2016,
+      valor: 45000000,
+      estado: "São Paulo",
+      categoria: "Desvio de verbas da Educação",
+      status: "Concluído",
+      politicos: ["Múltiplos secretários"],
+      descricao: "Superfaturamento em contratos de alimentação escolar em São Paulo."
+    },
+    {
+      id: 8,
+      titulo: "Operação Zelotes",
+      ano: 2015,
+      valor: 19000000000,
+      estado: "Nacional",
+      categoria: "Fraude Fiscal",
+      status: "Em andamento",
+      politicos: ["Mais de 70 empresas grandes"],
+      descricao: "Propinas para anular multas da Receita Federal. Empresas como Gerdau, Bradesco, Santander envolvidas."
+    },
+    {
+      id: 9,
+      titulo: "Operação Máximus e Ultima Ratio",
+      ano: 2024,
+      valor: 450000000,
+      estado: "MS/TO",
+      categoria: "Corrupção no Judiciário",
+      status: "Em andamento",
+      politicos: ["Juízes e desembargadores"],
+      descricao: "Investigações inéditas contra redes de corrupção de juízes relacionadas a grilagem de terras e disputas fundiárias."
+    },
+    {
+      id: 10,
+      titulo: "TRT-SP - Nicolau dos Santos",
+      ano: 1998,
+      valor: 169500000,
+      estado: "São Paulo",
+      categoria: "Desvio de Obras",
+      status: "Concluído",
+      politicos: ["Juiz Nicolau, Sen. Luiz Estevão"],
+      descricao: "Desvios na construção do fórum do TRT-SP. 98% da verba liberada, apenas 64% das obras prontas."
+    },
+    {
+      id: 11,
+      titulo: "Anões do Orçamento",
+      ano: 1993,
+      valor: 850000000,
+      estado: "Nacional",
+      categoria: "Desvio Orçamentário",
+      status: "Concluído",
+      politicos: ["João Alves de Almeida, 37 deputados"],
+      descricao: "Esquema de desvios no Congresso Nacional. 6 cassados, 4 renunciaram após CPI."
+    },
+    {
+      id: 12,
+      titulo: "Caso Alexandre de Moraes - Banco Master",
+      ano: 2024,
+      valor: 129000000,
+      estado: "Nacional",
+      categoria: "Suspeita Conflito de Interesses",
+      status: "Em investigação",
+      politicos: ["Ministro Alexandre de Moraes"],
+      descricao: "Contrato de R$ 129 milhões entre Banco Master e escritório da esposa de Moraes. Suspeitas de advocacia administrativa."
+    }
+  ];
+
+  const filteredCases = corruptionCases.filter(caso => {
+    const matchYear = selectedYear === 'todos' || caso.ano.toString() === selectedYear;
+    const matchState = selectedState === 'todos' || caso.estado === selectedState;
+    const matchCategory = selectedCategory === 'todos' || caso.categoria === selectedCategory;
+    const matchSearch = searchTerm === '' || 
+      caso.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      caso.descricao.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    return matchYear && matchState && matchCategory && matchSearch;
+  });
+
+  const totalDesviado = filteredCases.reduce((acc, caso) => acc + caso.valor, 0);
+  const casosAtivos = filteredCases.filter(c => c.status === "Em andamento" || c.status === "Em investigação").length;
+
+  const formatCurrency = (value) => {
+    return new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    }).format(value);
+  };
+
+  const years = ['todos', ...Array.from(new Set(corruptionCases.map(c => c.ano.toString()))).sort().reverse()];
+  const states = ['todos', ...Array.from(new Set(corruptionCases.map(c => c.estado))).sort()];
+  const categories = ['todos', ...Array.from(new Set(corruptionCases.map(c => c.categoria))).sort()];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-yellow-400 via-yellow-500 to-black">
+      <div className="max-w-7xl mx-auto p-6">
+        {/* Header */}
+        <div className="bg-black rounded-2xl shadow-2xl p-8 mb-6 border-4 border-yellow-400">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-4">
+              <AlertCircle className="w-12 h-12 text-yellow-400 animate-pulse" />
+              <div>
+                <h1 className="text-4xl font-bold text-yellow-400 tracking-wider">IMPÉRIO DA CORRUPÇÃO</h1>
+                <p className="text-yellow-200 text-lg">O Lado Sombrio da República - Monitoramento em Tempo Real</p>
+              </div>
+            </div>
+            <button
+              onClick={toggleAudio}
+              className="bg-yellow-400 text-black p-3 rounded-full hover:bg-yellow-300 transition-all"
+            >
+              {audioPlaying ? <VolumeX className="w-6 h-6" /> : <Volume2 className="w-6 h-6" />}
+            </button>
+          </div>
+          
+          <div className="bg-yellow-400 border-4 border-black rounded-lg p-4 mt-4">
+            <p className="text-sm text-black font-bold">
+              ⚡ <strong>ATUALIZADO:</strong> Brasil atinge pior posição histórica no Índice de Percepção da Corrupção 2024 - 107º lugar com 34 pontos entre 180 países. 
+              "A presença cada vez maior e explícita do crime organizado nas instituições estatais" - Transparência Internacional
+            </p>
+          </div>
+
+          <div className="bg-black border-2 border-yellow-400 rounded-lg p-4 mt-4">
+            <p className="text-yellow-200 text-sm">
+              📊 <strong>PERCEPÇÃO 2025:</strong> 45% dos brasileiros avaliam que há mais corrupção hoje do que em 2024 (aumento de 6 pontos percentuais). 
+              Operações de combate da CGU despencaram: de 66/ano (governo Bolsonaro) para 33 em 2024.
+            </p>
+          </div>
+        </div>
+
+        {/* Statistics Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+          <div className="bg-black rounded-xl shadow-2xl p-6 border-4 border-yellow-400 transform hover:scale-105 transition-transform">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-yellow-400 text-sm font-bold uppercase tracking-wide">Recursos Desviados</p>
+                <p className="text-3xl font-bold text-yellow-400 mt-2">{formatCurrency(totalDesviado)}</p>
+              </div>
+              <DollarSign className="w-16 h-16 text-yellow-400 opacity-30" />
+            </div>
+          </div>
+
+          <div className="bg-black rounded-xl shadow-2xl p-6 border-4 border-yellow-400 transform hover:scale-105 transition-transform">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-yellow-400 text-sm font-bold uppercase tracking-wide">Casos Mapeados</p>
+                <p className="text-3xl font-bold text-yellow-400 mt-2">{filteredCases.length}</p>
+              </div>
+              <TrendingDown className="w-16 h-16 text-yellow-400 opacity-30" />
+            </div>
+          </div>
+
+          <div className="bg-black rounded-xl shadow-2xl p-6 border-4 border-yellow-400 transform hover:scale-105 transition-transform">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-yellow-400 text-sm font-bold uppercase tracking-wide">Investigações Ativas</p>
+                <p className="text-3xl font-bold text-yellow-400 mt-2">{casosAtivos}</p>
+              </div>
+              <AlertCircle className="w-16 h-16 text-yellow-400 opacity-30 animate-pulse" />
+            </div>
+          </div>
+        </div>
+
+        {/* Key Statistics 2024 */}
+        <div className="bg-black rounded-xl shadow-2xl p-6 mb-6 border-4 border-yellow-400">
+          <h2 className="text-2xl font-bold text-yellow-400 mb-4">📉 RETROSPECTIVA 2024 - RETROCESSOS</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-yellow-400 p-4 rounded-lg border-2 border-black">
+              <p className="text-black font-bold text-sm">🏛️ STF anulou todas as provas do acordo de leniência da Odebrecht (maior caso de corrupção transnacional da história)</p>
+            </div>
+            <div className="bg-yellow-400 p-4 rounded-lg border-2 border-black">
+              <p className="text-black font-bold text-sm">⚖️ Todas as condenações de José Dirceu (Mensalão) foram anuladas por Gilmar Mendes</p>
+            </div>
+            <div className="bg-yellow-400 p-4 rounded-lg border-2 border-black">
+              <p className="text-black font-bold text-sm">💰 Suspensão da multa de R$ 10,3 bilhões aplicada à J&F por crimes confessados</p>
+            </div>
+            <div className="bg-yellow-400 p-4 rounded-lg border-2 border-black">
+              <p className="text-black font-bold text-sm">📊 CGU: queda de 50% nas operações anticorrupção (de 66 para 33 operações/ano)</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Filters */}
+        <div className="bg-black rounded-xl shadow-2xl p-6 mb-6 border-4 border-yellow-400">
+          <div className="flex items-center gap-2 mb-4">
+            <Filter className="w-6 h-6 text-yellow-400" />
+            <h2 className="text-xl font-bold text-yellow-400 uppercase tracking-wide">Sistema de Rastreamento</h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label className="block text-sm font-bold text-yellow-400 mb-2">
+                <Search className="w-4 h-4 inline mr-1" />
+                BUSCAR CASO
+              </label>
+              <input
+                type="text"
+                placeholder="Digite aqui..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full px-4 py-2 bg-yellow-400 text-black border-2 border-black rounded-lg font-bold placeholder-black focus:ring-4 focus:ring-yellow-300"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-bold text-yellow-400 mb-2">
+                <Calendar className="w-4 h-4 inline mr-1" />
+                ANO
+              </label>
+              <select
+                value={selectedYear}
+                onChange={(e) => setSelectedYear(e.target.value)}
+                className="w-full px-4 py-2 bg-yellow-400 text-black border-2 border-black rounded-lg font-bold focus:ring-4 focus:ring-yellow-300"
+              >
+                {years.map(year => (
+                  <option key={year} value={year}>
+                    {year === 'todos' ? 'TODOS' : year}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-bold text-yellow-400 mb-2">
+                <MapPin className="w-4 h-4 inline mr-1" />
+                ESTADO
+              </label>
+              <select
+                value={selectedState}
+                onChange={(e) => setSelectedState(e.target.value)}
+                className="w-full px-4 py-2 bg-yellow-400 text-black border-2 border-black rounded-lg font-bold focus:ring-4 focus:ring-yellow-300"
+              >
+                {states.map(state => (
+                  <option key={state} value={state}>
+                    {state === 'todos' ? 'TODOS' : state}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-sm font-bold text-yellow-400 mb-2">
+                <Users className="w-4 h-4 inline mr-1" />
+                CATEGORIA
+              </label>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full px-4 py-2 bg-yellow-400 text-black border-2 border-black rounded-lg font-bold focus:ring-4 focus:ring-yellow-300"
+              >
+                {categories.map(cat => (
+                  <option key={cat} value={cat}>
+                    {cat === 'todos' ? 'TODAS' : cat}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Cases List */}
+        <div className="space-y-4">
+          {filteredCases.length === 0 ? (
+            <div className="bg-black rounded-xl shadow-2xl p-12 text-center border-4 border-yellow-400">
+              <AlertCircle className="w-20 h-20 text-yellow-400 mx-auto mb-4" />
+              <p className="text-yellow-400 text-xl font-bold">NENHUM CASO ENCONTRADO</p>
+            </div>
+          ) : (
+            filteredCases.map(caso => (
+              <div key={caso.id} className="bg-black rounded-xl shadow-2xl hover:shadow-yellow-400/50 transition-all p-6 border-4 border-yellow-400 transform hover:scale-102">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                  <div className="flex-1">
+                    <div className="flex items-start gap-3 mb-3">
+                      <div className="bg-yellow-400 p-3 rounded-lg border-2 border-black">
+                        <AlertCircle className="w-8 h-8 text-black" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-2xl font-bold text-yellow-400 uppercase tracking-wide">{caso.titulo}</h3>
+                        <div className="flex flex-wrap gap-2 mt-3">
+                          <span className="px-3 py-1 bg-yellow-400 text-black rounded-full text-xs font-bold border-2 border-black">
+                            {caso.ano}
+                          </span>
+                          <span className="px-3 py-1 bg-yellow-400 text-black rounded-full text-xs font-bold border-2 border-black">
+                            {caso.estado}
+                          </span>
+                          <span className={`px-3 py-1 rounded-full text-xs font-bold border-2 border-black ${
+                            caso.status === 'Concluído' ? 'bg-green-500 text-black' :
+                            caso.status === 'Em andamento' || caso.status === 'Em investigação' ? 'bg-red-500 text-white' :
+                            'bg-gray-500 text-white'
+                          }`}>
+                            {caso.status.toUpperCase()}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <p className="text-yellow-200 mb-4 text-lg leading-relaxed">{caso.descricao}</p>
+                    
+                    <div className="flex flex-col gap-3 text-sm">
+                      <p className="text-yellow-400 font-bold">
+                        <strong className="text-yellow-300">CATEGORIA:</strong> {caso.categoria}
+                      </p>
+                      <p className="text-yellow-400 font-bold">
+                        <strong className="text-yellow-300">ENVOLVIDOS:</strong> {caso.politicos.join(', ')}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="md:text-right bg-yellow-400 p-4 rounded-lg border-2 border-black">
+                    <p className="text-sm text-black font-bold mb-1">💰 PREJUÍZO ESTIMADO</p>
+                    <p className="text-3xl font-bold text-black">{formatCurrency(caso.valor)}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="mt-8 bg-black rounded-xl p-6 border-4 border-yellow-400">
+          <h3 className="font-bold text-yellow-400 mb-4 text-xl uppercase">📚 Fontes Oficiais (Dados de 2024-2025):</h3>
+          <ul className="space-y-3 text-yellow-200 font-semibold">
+            <li>• <strong className="text-yellow-400">Transparência Internacional</strong> - Índice de Percepção da Corrupção 2024 (Brasil 107º/180)</li>
+            <li>• <strong className="text-yellow-400">TCU</strong> - Tribunal de Contas da União (portal.tcu.gov.br)</li>
+            <li>• <strong className="text-yellow-400">CGU</strong> - Controladoria-Geral da União (gov.br/cgu)</li>
+            <li>• <strong className="text-yellow-400">Portal da Transparência</strong> (portaltransparencia.gov.br)</li>
+            <li>• <strong className="text-yellow-400">MPF</strong> - Ministério Público Federal (mpf.mp.br)</li>
+            <li>• <strong className="text-yellow-400">PF</strong> - Polícia Federal - Operações especiais</li>
+            <li>• <strong className="text-yellow-400">O Globo, Poder360, Gazeta do Povo</strong> - Cobertura jornalística 2024-2025</li>
+          </ul>
+          
+          <div className="mt-6 p-4 bg-yellow-400 rounded-lg border-2 border-black">
+            <p className="text-black font-bold text-center text-sm">
+              "Em 2024, o Brasil falhou em reverter a trajetória de desmonte da luta contra a corrupção. 
+              A presença cada vez maior do crime organizado nas instituições estatais anda de mãos dadas com a corrupção."
+              <br/>- Bruno Brandão, Diretor Executivo Transparência Internacional Brasil
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CorruptionTracker;
